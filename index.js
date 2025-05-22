@@ -33,6 +33,12 @@ async function run() {
       res.send(result);
     });
 
+    app.get('/all-plants', async (req, res) => {
+      const result = await plantsCollection.find().toArray();
+      res.send(result);
+    });
+
+
     app.get('/plants', async (req, res) => {
       const email = req.query.email;
       const result = await plantsCollection.find({ userEmail: email }).toArray();
@@ -53,7 +59,7 @@ async function run() {
 
     app.delete('/plants/:id', async (req, res) => {
       const id = req.params.id;
-      const query = { _id: new ObjectId(id)};
+      const query = { _id: new ObjectId(id) };
       const result = await plantsCollection.deleteOne(query);
       res.send(result);
     })
