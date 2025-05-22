@@ -57,6 +57,13 @@ async function run() {
       res.send(result)
     });
 
+    app.get('/plants/:id', async (req, res) => {
+      const id = req.params.id;
+      const query = { _id: new ObjectId(id) };
+      const result = await plantsCollection.findOne(query);
+      res.send(result);
+    });
+
     app.delete('/plants/:id', async (req, res) => {
       const id = req.params.id;
       const query = { _id: new ObjectId(id) };
