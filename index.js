@@ -5,7 +5,12 @@ const cors = require('cors');
 const app = express();
 const port = process.env.PORT || 5000;
 
-app.use(cors());
+// Enable CORS for your deployed frontend
+app.use(cors({
+  origin: ['https://plant-care-tracker-78902.web.app'],
+  credentials: true
+}));
+
 app.use(express.json());
 
 
